@@ -4,125 +4,242 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
+<meta name="theme-color" content="#0b1120">
 <title>DevPocket - Developer Toolkit</title>
+<meta name="description" content="Free online developer tools including JSON Formatter, Base64 Encoder and Decoder.">
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#101827;color:#e5e7eb;
+ margin:0;
+ background:#0b1120;
+ color:#e5e7eb;
  font-family:system-ui,Arial,sans-serif;
 }
 header{
- padding:24px 6%;border-bottom:1px solid #293449;
- display:flex;justify-content:space-between;align-items:center;
+ padding:20px 6%;
+ border-bottom:1px solid #293449;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ background:#0b1120;
+ z-index:10;
 }
-.logo{font-size:24px;font-weight:800;color:#60a5fa}
-.tag{color:#94a3b8;font-size:13px}
-main{max-width:950px;margin:65px auto;padding:20px}
-h1{font-size:42px;margin-bottom:10px}
-h1 span{color:#60a5fa}
-p{color:#94a3b8;line-height:1.7}
+.logo{font-size:25px;font-weight:800;color:#60a5fa}
+.tag{color:#94a3b8;font-size:12px}
+main{max-width:950px;margin:50px auto;padding:20px}
+.hero{text-align:center;padding:35px 0}
+.hero h1{font-size:clamp(34px,7vw,55px);margin:10px 0}
+.hero h1 span{color:#60a5fa}
+.hero p{color:#94a3b8;line-height:1.7}
 .panel{
- margin-top:35px;background:#1b2738;
- border:1px solid #334155;border-radius:16px;padding:24px;
+ margin-top:28px;
+ background:#151f30;
+ border:1px solid #334155;
+ border-radius:16px;
+ padding:22px;
 }
+.panel h2{margin-top:0}
+.panel p{color:#94a3b8;line-height:1.6}
 textarea{
- width:100%;min-height:190px;padding:16px;
- border-radius:10px;border:1px solid #475569;
- background:#101827;color:#e5e7eb;
- font:14px monospace;resize:vertical;
+ width:100%;
+ min-height:150px;
+ padding:15px;
+ border-radius:10px;
+ border:1px solid #475569;
+ background:#0b1120;
+ color:#e5e7eb;
+ font:14px monospace;
+ resize:vertical;
+ outline:none;
 }
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+textarea:focus{border-color:#60a5fa}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
 button{
- border:0;border-radius:8px;padding:12px 18px;
- background:#2563eb;color:white;font-weight:600;
+ border:0;
+ border-radius:8px;
+ padding:12px 18px;
+ background:#2563eb;
+ color:white;
+ font-weight:600;
  cursor:pointer;
 }
 button:hover{background:#1d4ed8}
 .secondary{background:#334155}
-#result{white-space:pre-wrap;word-break:break-word}
-footer{text-align:center;color:#64748b;padding:40px}
+.secondary:hover{background:#475569}
+.status{font-size:13px;min-height:20px}
+footer{
+ text-align:center;
+ color:#64748b;
+ padding:35px 15px;
+ border-top:1px solid #293449;
+ margin-top:50px;
+}
+.badge{
+ display:inline-block;
+ background:#172d4b;
+ color:#60a5fa;
+ padding:6px 12px;
+ border-radius:20px;
+ font-size:12px;
+}
+@media(max-width:600px){
+ header{padding:16px 5%}
+ .tag{font-size:10px}
+ main{margin:20px auto;padding:14px}
+ .panel{padding:17px}
+ .actions button{flex:1}
+}
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">DevPocket</div>
  <div class="tag">Open Source Developer Toolkit</div>
 </header>
 
 <main>
- <p>YOUR EVERYDAY DEVELOPER TOOLKIT</p>
- <h1>Build smarter.<br><span>Work faster.</span></h1>
- <p>Simple, free and useful tools for developers.
- No account. No unnecessary complexity.</p>
 
- <section class="panel">
-  <h2>JSON Formatter & Validator</h2>
-  <p>Format messy JSON or check whether your JSON is valid.</p>
-  <textarea id="input" placeholder='Paste JSON here...'></textarea>
-  <div class="actions">
-   <button onclick="formatJSON()">Format JSON</button>
-   <button class="secondary" onclick="minifyJSON()">Minify</button>
-   <button class="secondary" onclick="clearAll()">Clear</button>
-  </div>
-  <h3>Output</h3>
-  <textarea id="output" readonly placeholder="Your result will appear here..."></textarea>
-  <div class="actions">
-   <button class="secondary" onclick="copyOutput()">Copy Output</button>
-  </div>
-  <p id="status" role="status">Ready to format your JSON.</p>
- </section>
+<section class="hero">
+ <span class="badge">FREE · OPEN SOURCE</span>
+ <h1>Build smarter.<br><span>Work faster.</span></h1>
+ <p>Your everyday developer toolkit.<br>
+ Simple, fast and free tools for everyone.</p>
+</section>
+
+<!-- JSON TOOL -->
+<section class="panel">
+ <h2>JSON Formatter & Validator</h2>
+ <p>Format messy JSON, validate syntax or minify your data.</p>
+
+ <textarea id="input" placeholder='Paste JSON here...'></textarea>
+
+ <div class="actions">
+  <button onclick="formatJSON()">Format JSON</button>
+  <button class="secondary" onclick="minifyJSON()">Minify</button>
+  <button class="secondary" onclick="clearJSON()">Clear</button>
+ </div>
+
+ <h3>Output</h3>
+ <textarea id="output" readonly placeholder="Your result appears here..."></textarea>
+
+ <div class="actions">
+  <button class="secondary" onclick="copyText('output','jsonStatus')">Copy Output</button>
+ </div>
+
+ <p class="status" id="jsonStatus" role="status">Ready to format your JSON.</p>
+</section>
+
+<!-- BASE64 TOOL -->
+<section class="panel">
+ <h2>Base64 Encoder & Decoder</h2>
+ <p>Convert ordinary text into Base64 or decode Base64 into readable text. Supports Unicode.</p>
+
+ <textarea id="base64Input" placeholder="Enter text or Base64 here..."></textarea>
+
+ <div class="actions">
+  <button onclick="encodeBase64()">Encode</button>
+  <button class="secondary" onclick="decodeBase64()">Decode</button>
+  <button class="secondary" onclick="clearBase64()">Clear</button>
+ </div>
+
+ <h3>Output</h3>
+ <textarea id="base64Output" readonly placeholder="Your result appears here..."></textarea>
+
+ <div class="actions">
+  <button class="secondary" onclick="copyText('base64Output','base64Status')">Copy Output</button>
+ </div>
+
+ <p class="status" id="base64Status" role="status">Ready.</p>
+</section>
+
 </main>
 
 <footer>
- DevPocket · Free & Open Source · MIT License
+ <strong>DevPocket</strong><br><br>
+ Free & Open Source · MIT License<br>
+ Built for developers, by the community.
 </footer>
 
 <script>
 function formatJSON(){
  try{
   const data=JSON.parse(document.getElementById('input').value);
-  document.getElementById('output').value=
-   JSON.stringify(data,null,2);
-  document.getElementById('status').textContent=
-   '✓ Valid JSON! Successfully formatted.';
+  document.getElementById('output').value=JSON.stringify(data,null,2);
+  document.getElementById('jsonStatus').textContent='✓ Valid JSON! Successfully formatted.';
  }catch(e){
-  document.getElementById('status').textContent=
-   '✗ Invalid JSON: '+e.message;
+  document.getElementById('jsonStatus').textContent='✗ Invalid JSON: '+e.message;
  }
 }
+
 function minifyJSON(){
  try{
   const data=JSON.parse(document.getElementById('input').value);
-  document.getElementById('output').value=
-   JSON.stringify(data);
-  document.getElementById('status').textContent=
-   '✓ JSON successfully minified.';
+  document.getElementById('output').value=JSON.stringify(data);
+  document.getElementById('jsonStatus').textContent='✓ JSON successfully minified.';
  }catch(e){
-  document.getElementById('status').textContent=
-   '✗ Invalid JSON: '+e.message;
+  document.getElementById('jsonStatus').textContent='✗ Invalid JSON: '+e.message;
  }
 }
-function clearAll(){
+
+function clearJSON(){
  document.getElementById('input').value='';
  document.getElementById('output').value='';
- document.getElementById('status').textContent='Ready.';
+ document.getElementById('jsonStatus').textContent='Ready.';
 }
-async function copyOutput(){
- const output=document.getElementById('output');
+
+function encodeBase64(){
+ try{
+  const input=document.getElementById('base64Input').value;
+  const bytes=new TextEncoder().encode(input);
+  let binary='';
+  bytes.forEach(byte=>binary+=String.fromCharCode(byte));
+  document.getElementById('base64Output').value=btoa(binary);
+  document.getElementById('base64Status').textContent='✓ Successfully encoded!';
+ }catch(e){
+  document.getElementById('base64Status').textContent='✗ Encoding failed.';
+ }
+}
+
+function decodeBase64(){
+ try{
+  const input=document.getElementById('base64Input').value.trim();
+  const binary=atob(input);
+  const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  document.getElementById('base64Output').value=
+   new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  document.getElementById('base64Status').textContent='✓ Successfully decoded!';
+ }catch(e){
+  document.getElementById('base64Status').textContent='✗ Invalid Base64 input.';
+ }
+}
+
+function clearBase64(){
+ document.getElementById('base64Input').value='';
+ document.getElementById('base64Output').value='';
+ document.getElementById('base64Status').textContent='Ready.';
+}
+
+async function copyText(id,statusId){
+ const output=document.getElementById(id);
+ const status=document.getElementById(statusId);
+
  if(!output.value){
-  document.getElementById('status').textContent='Nothing to copy.';
+  status.textContent='Nothing to copy.';
   return;
  }
+
  try{
   await navigator.clipboard.writeText(output.value);
-  document.getElementById('status').textContent='✓ Copied!';
+  status.textContent='✓ Copied successfully!';
  }catch(e){
   output.select();
-  document.getElementById('status').textContent=
-   'Select and copy the output manually.';
+  status.textContent='Select and copy manually.';
  }
 }
 </script>
+
 </body>
 </html>
