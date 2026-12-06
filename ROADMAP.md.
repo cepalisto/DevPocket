@@ -1,0 +1,54 @@
+DevPocket Roadmap 🗺️
+
+Our goal is to build a useful, accessible collection of developer tools that works smoothly across devices.
+
+This roadmap describes possible future improvements. Priorities may change based on user feedback and community contributions.
+
+✅ Completed
+
+- [x] JSON Formatter and Validator
+- [x] Base64 Encoder and Decoder
+- [x] Markdown Editor and Preview
+- [x] Text Diff Checker
+- [x] Responsive mobile interface
+- [x] Project documentation
+- [x] Contribution guidelines
+- [x] Security policy
+- [x] Automated testing workflow
+
+🚧 Planned Improvements
+
+Developer Tools
+
+- [ ] URL Encoder and Decoder
+- [ ] HTML Formatter
+- [ ] CSS Formatter
+- [ ] JavaScript Formatter
+- [ ] UUID Generator
+- [ ] Timestamp Converter
+
+User Experience
+
+- [ ] Improve accessibility
+- [ ] Add light and dark themes
+- [ ] Improve mobile usability
+- [ ] Add clearer error messages
+
+Project Quality
+
+- [ ] Expand automated test coverage
+- [ ] Add more usage examples
+- [ ] Improve documentation
+- [ ] Welcome community contributions
+
+🤝 Community
+
+Have an idea for DevPocket?
+
+Open a GitHub Issue to suggest a feature or report a problem.
+
+Contributions are welcome!
+
+---
+
+DevPocket — Useful tools, one pocket.
