@@ -6,90 +6,47 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1120">
 <title>DevPocket - Developer Toolkit</title>
-<meta name="description" content="Free online developer tools including JSON Formatter, Base64 Encoder and Decoder.">
+<meta name="description" content="Free open-source developer tools: JSON formatter, Base64 converter and Markdown editor.">
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#0b1120;
- color:#e5e7eb;
- font-family:system-ui,Arial,sans-serif;
-}
-header{
- padding:20px 6%;
- border-bottom:1px solid #293449;
- display:flex;
- justify-content:space-between;
- align-items:center;
- position:sticky;
- top:0;
- background:#0b1120;
- z-index:10;
-}
+body{margin:0;background:#0b1120;color:#e5e7eb;font-family:system-ui,Arial,sans-serif}
+header{padding:20px 6%;border-bottom:1px solid #293449;display:flex;justify-content:space-between;align-items:center;background:#0b1120;position:sticky;top:0;z-index:5}
 .logo{font-size:25px;font-weight:800;color:#60a5fa}
 .tag{color:#94a3b8;font-size:12px}
-main{max-width:950px;margin:50px auto;padding:20px}
+main{max-width:1000px;margin:40px auto;padding:18px}
 .hero{text-align:center;padding:35px 0}
-.hero h1{font-size:clamp(34px,7vw,55px);margin:10px 0}
+.hero h1{font-size:clamp(35px,7vw,55px);margin:12px 0}
 .hero h1 span{color:#60a5fa}
-.hero p{color:#94a3b8;line-height:1.7}
-.panel{
- margin-top:28px;
- background:#151f30;
- border:1px solid #334155;
- border-radius:16px;
- padding:22px;
-}
+.hero p,.panel p{color:#94a3b8;line-height:1.7}
+.badge{display:inline-block;background:#172d4b;color:#60a5fa;padding:6px 12px;border-radius:20px;font-size:12px}
+.panel{margin-top:28px;background:#151f30;border:1px solid #334155;border-radius:16px;padding:22px}
 .panel h2{margin-top:0}
-.panel p{color:#94a3b8;line-height:1.6}
-textarea{
- width:100%;
- min-height:150px;
- padding:15px;
- border-radius:10px;
- border:1px solid #475569;
- background:#0b1120;
- color:#e5e7eb;
- font:14px monospace;
- resize:vertical;
- outline:none;
-}
+textarea{width:100%;min-height:145px;padding:15px;border-radius:10px;border:1px solid #475569;background:#0b1120;color:#e5e7eb;font:14px monospace;resize:vertical;outline:none}
 textarea:focus{border-color:#60a5fa}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-button{
- border:0;
- border-radius:8px;
- padding:12px 18px;
- background:#2563eb;
- color:white;
- font-weight:600;
- cursor:pointer;
-}
+button{border:0;border-radius:8px;padding:12px 18px;background:#2563eb;color:white;font-weight:600;cursor:pointer}
 button:hover{background:#1d4ed8}
 .secondary{background:#334155}
 .secondary:hover{background:#475569}
-.status{font-size:13px;min-height:20px}
-footer{
- text-align:center;
- color:#64748b;
- padding:35px 15px;
- border-top:1px solid #293449;
- margin-top:50px;
-}
-.badge{
- display:inline-block;
- background:#172d4b;
- color:#60a5fa;
- padding:6px 12px;
- border-radius:20px;
- font-size:12px;
-}
-@media(max-width:600px){
- header{padding:16px 5%}
+.status{font-size:13px;min-height:20px;color:#94a3b8}
+.editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.editor-grid textarea{min-height:300px}
+.preview{min-height:300px;padding:15px;background:#0b1120;border:1px solid #475569;border-radius:10px;overflow-wrap:anywhere;line-height:1.7}
+.preview h1,.preview h2,.preview h3{color:#60a5fa}
+.preview a{color:#60a5fa}
+.preview pre{background:#1e293b;padding:12px;border-radius:8px;overflow-x:auto}
+.preview code{background:#263449;padding:2px 5px;border-radius:4px}
+.preview blockquote{border-left:3px solid #60a5fa;padding-left:12px;color:#94a3b8}
+.preview img{max-width:100%}
+footer{text-align:center;color:#64748b;padding:35px;border-top:1px solid #293449;margin-top:45px}
+@media(max-width:650px){
+ header{padding:15px 5%}
  .tag{font-size:10px}
- main{margin:20px auto;padding:14px}
- .panel{padding:17px}
+ main{margin:15px auto;padding:12px}
+ .panel{padding:16px}
  .actions button{flex:1}
+ .editor-grid{grid-template-columns:1fr}
+ .editor-grid textarea,.preview{min-height:220px}
 }
 </style>
 </head>
@@ -101,58 +58,72 @@ footer{
 </header>
 
 <main>
-
 <section class="hero">
  <span class="badge">FREE · OPEN SOURCE</span>
  <h1>Build smarter.<br><span>Work faster.</span></h1>
- <p>Your everyday developer toolkit.<br>
- Simple, fast and free tools for everyone.</p>
+ <p>Your everyday developer toolkit.<br>Simple, fast and free tools for everyone.</p>
 </section>
 
-<!-- JSON TOOL -->
 <section class="panel">
  <h2>JSON Formatter & Validator</h2>
- <p>Format messy JSON, validate syntax or minify your data.</p>
-
- <textarea id="input" placeholder='Paste JSON here...'></textarea>
-
+ <p>Format, validate and minify JSON data.</p>
+ <textarea id="input" placeholder="Paste JSON here..."></textarea>
  <div class="actions">
   <button onclick="formatJSON()">Format JSON</button>
   <button class="secondary" onclick="minifyJSON()">Minify</button>
   <button class="secondary" onclick="clearJSON()">Clear</button>
  </div>
-
  <h3>Output</h3>
- <textarea id="output" readonly placeholder="Your result appears here..."></textarea>
-
- <div class="actions">
-  <button class="secondary" onclick="copyText('output','jsonStatus')">Copy Output</button>
- </div>
-
- <p class="status" id="jsonStatus" role="status">Ready to format your JSON.</p>
+ <textarea id="output" readonly placeholder="Output appears here..."></textarea>
+ <div class="actions"><button class="secondary" onclick="copyText('output','jsonStatus')">Copy Output</button></div>
+ <p class="status" id="jsonStatus" role="status">Ready.</p>
 </section>
 
-<!-- BASE64 TOOL -->
 <section class="panel">
  <h2>Base64 Encoder & Decoder</h2>
- <p>Convert ordinary text into Base64 or decode Base64 into readable text. Supports Unicode.</p>
-
- <textarea id="base64Input" placeholder="Enter text or Base64 here..."></textarea>
-
+ <p>Convert text to Base64 and decode Base64 into readable text.</p>
+ <textarea id="base64Input" placeholder="Enter text or Base64..."></textarea>
  <div class="actions">
   <button onclick="encodeBase64()">Encode</button>
   <button class="secondary" onclick="decodeBase64()">Decode</button>
   <button class="secondary" onclick="clearBase64()">Clear</button>
  </div>
-
  <h3>Output</h3>
- <textarea id="base64Output" readonly placeholder="Your result appears here..."></textarea>
+ <textarea id="base64Output" readonly placeholder="Output appears here..."></textarea>
+ <div class="actions"><button class="secondary" onclick="copyText('base64Output','base64Status')">Copy Output</button></div>
+ <p class="status" id="base64Status" role="status">Ready.</p>
+</section>
 
- <div class="actions">
-  <button class="secondary" onclick="copyText('base64Output','base64Status')">Copy Output</button>
+<section class="panel">
+ <h2>Markdown Editor & Live Preview</h2>
+ <p>Write Markdown and see your formatted document instantly.</p>
+
+ <div class="editor-grid">
+  <div>
+   <h3>Markdown Input</h3>
+   <textarea id="markdownInput" placeholder="# Hello DevPocket!
+
+Write your Markdown here...
+
+**Bold text**
+*Italic text*
+
+- First item
+- Second item
+
+[Visit GitHub](https://github.com)"></textarea>
+  </div>
+  <div>
+   <h3>Live Preview</h3>
+   <div id="markdownPreview" class="preview">Your preview will appear here...</div>
+  </div>
  </div>
 
- <p class="status" id="base64Status" role="status">Ready.</p>
+ <div class="actions">
+  <button class="secondary" onclick="copyText('markdownInput','markdownStatus')">Copy Markdown</button>
+  <button class="secondary" onclick="clearMarkdown()">Clear</button>
+ </div>
+ <p class="status" id="markdownStatus" role="status">Start typing to see your preview.</p>
 </section>
 
 </main>
@@ -173,7 +144,6 @@ function formatJSON(){
   document.getElementById('jsonStatus').textContent='✗ Invalid JSON: '+e.message;
  }
 }
-
 function minifyJSON(){
  try{
   const data=JSON.parse(document.getElementById('input').value);
@@ -183,7 +153,6 @@ function minifyJSON(){
   document.getElementById('jsonStatus').textContent='✗ Invalid JSON: '+e.message;
  }
 }
-
 function clearJSON(){
  document.getElementById('input').value='';
  document.getElementById('output').value='';
@@ -202,43 +171,154 @@ function encodeBase64(){
   document.getElementById('base64Status').textContent='✗ Encoding failed.';
  }
 }
-
 function decodeBase64(){
  try{
   const input=document.getElementById('base64Input').value.trim();
   const binary=atob(input);
   const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
-  document.getElementById('base64Output').value=
-   new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+  document.getElementById('base64Output').value=new TextDecoder('utf-8',{fatal:true}).decode(bytes);
   document.getElementById('base64Status').textContent='✓ Successfully decoded!';
  }catch(e){
   document.getElementById('base64Status').textContent='✗ Invalid Base64 input.';
  }
 }
-
 function clearBase64(){
  document.getElementById('base64Input').value='';
  document.getElementById('base64Output').value='';
  document.getElementById('base64Status').textContent='Ready.';
 }
 
-async function copyText(id,statusId){
+function copyText(id,statusId){
  const output=document.getElementById(id);
  const status=document.getElementById(statusId);
-
- if(!output.value){
-  status.textContent='Nothing to copy.';
-  return;
- }
-
- try{
-  await navigator.clipboard.writeText(output.value);
-  status.textContent='✓ Copied successfully!';
- }catch(e){
-  output.select();
-  status.textContent='Select and copy manually.';
+ if(!output.value){status.textContent='Nothing to copy.';return;}
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(output.value).then(
+   ()=>status.textContent='✓ Copied successfully!',
+   ()=>fallbackCopy(output,status)
+  );
+ }else{
+  fallbackCopy(output,status);
  }
 }
+function fallbackCopy(output,status){
+ output.select();
+ status.textContent='Select and copy manually.';
+}
+
+function escapeHTML(value){
+ return value.replace(/[&<>"']/g,function(c){
+  return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+ });
+}
+
+function inlineMarkdown(text){
+ let s=escapeHTML(text);
+ s=s.replace(/`([^`]+)`/g,'<code>$1</code>');
+ s=s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+ s=s.replace(/\*(.+?)\*/g,'<em>$1</em>');
+ s=s.replace(/~~(.+?)~~/g,'<del>$1</del>');
+ s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^ )]+)\)/g,
+  '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+ return s;
+}
+
+function renderMarkdown(source){
+ const lines=source.replace(/\r/g,'').split('\n');
+ let html='';
+ let inCode=false;
+ let codeLines=[];
+ let listType='';
+ let listItems=[];
+
+ function closeList(){
+  if(listType){
+   html+='<'+listType+'>'+listItems.join('')+'</'+listType+'>';
+   listType='';
+   listItems=[];
+  }
+ }
+
+ for(const line of lines){
+  if(line.trim().startsWith('```')){
+   closeList();
+   if(inCode){
+    html+='<pre><code>'+escapeHTML(codeLines.join('\n'))+'</code></pre>';
+    codeLines=[];
+    inCode=false;
+   }else{
+    inCode=true;
+   }
+   continue;
+  }
+
+  if(inCode){
+   codeLines.push(line);
+   continue;
+  }
+
+  if(!line.trim()){
+   closeList();
+   continue;
+  }
+
+  if(/^[-*_]{3,}$/.test(line.trim())){
+   closeList();
+   html+='<hr>';
+   continue;
+  }
+
+  const heading=line.match(/^(#{1,6})\s+(.*)$/);
+  if(heading){
+   closeList();
+   const level=heading[1].length;
+   html+='<h'+level+'>'+inlineMarkdown(heading[2])+'</h'+level+'>';
+   continue;
+  }
+
+  if(line.startsWith('>')){
+   closeList();
+   html+='<blockquote>'+inlineMarkdown(line.slice(1).trim())+'</blockquote>';
+   continue;
+  }
+
+  const unordered=line.match(/^\s*[-*+]\s+(.*)$/);
+  const ordered=line.match(/^\s*\d+\.\s+(.*)$/);
+
+  if(unordered || ordered){
+   const type=unordered?'ul':'ol';
+   if(listType && listType!==type)closeList();
+   if(!listType)listType=type;
+   listItems.push('<li>'+inlineMarkdown((unordered||ordered)[1])+'</li>');
+   continue;
+  }
+
+  closeList();
+  html+='<p>'+inlineMarkdown(line)+'</p>';
+ }
+
+ if(inCode){
+  html+='<pre><code>'+escapeHTML(codeLines.join('\n'))+'</code></pre>';
+ }
+ closeList();
+ return html;
+}
+
+function updateMarkdown(){
+ const source=document.getElementById('markdownInput').value;
+ document.getElementById('markdownPreview').innerHTML=
+  source.trim()?renderMarkdown(source):'Your preview will appear here...';
+ document.getElementById('markdownStatus').textContent='✓ Preview updated.';
+}
+
+function clearMarkdown(){
+ document.getElementById('markdownInput').value='';
+ updateMarkdown();
+ document.getElementById('markdownStatus').textContent='Editor cleared.';
+}
+
+document.getElementById('markdownInput').addEventListener('input',updateMarkdown);
+updateMarkdown();
 </script>
 
 </body>
