@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>DevPocket - Developer Toolkit</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101827;color:#e5e7eb;
+ font-family:system-ui,Arial,sans-serif;
+}
+header{
+ padding:24px 6%;border-bottom:1px solid #293449;
+ display:flex;justify-content:space-between;align-items:center;
+}
+.logo{font-size:24px;font-weight:800;color:#60a5fa}
+.tag{color:#94a3b8;font-size:13px}
+main{max-width:950px;margin:65px auto;padding:20px}
+h1{font-size:42px;margin-bottom:10px}
+h1 span{color:#60a5fa}
+p{color:#94a3b8;line-height:1.7}
+.panel{
+ margin-top:35px;background:#1b2738;
+ border:1px solid #334155;border-radius:16px;padding:24px;
+}
+textarea{
+ width:100%;min-height:190px;padding:16px;
+ border-radius:10px;border:1px solid #475569;
+ background:#101827;color:#e5e7eb;
+ font:14px monospace;resize:vertical;
+}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}
+button{
+ border:0;border-radius:8px;padding:12px 18px;
+ background:#2563eb;color:white;font-weight:600;
+ cursor:pointer;
+}
+button:hover{background:#1d4ed8}
+.secondary{background:#334155}
+#result{white-space:pre-wrap;word-break:break-word}
+footer{text-align:center;color:#64748b;padding:40px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DevPocket</div>
+ <div class="tag">Open Source Developer Toolkit</div>
+</header>
+
+<main>
+ <p>YOUR EVERYDAY DEVELOPER TOOLKIT</p>
+ <h1>Build smarter.<br><span>Work faster.</span></h1>
+ <p>Simple, free and useful tools for developers.
+ No account. No unnecessary complexity.</p>
+
+ <section class="panel">
+  <h2>JSON Formatter & Validator</h2>
+  <p>Format messy JSON or check whether your JSON is valid.</p>
+  <textarea id="input" placeholder='Paste JSON here...'></textarea>
+  <div class="actions">
+   <button onclick="formatJSON()">Format JSON</button>
+   <button class="secondary" onclick="minifyJSON()">Minify</button>
+   <button class="secondary" onclick="clearAll()">Clear</button>
+  </div>
+  <h3>Output</h3>
+  <textarea id="output" readonly placeholder="Your result will appear here..."></textarea>
+  <div class="actions">
+   <button class="secondary" onclick="copyOutput()">Copy Output</button>
+  </div>
+  <p id="status" role="status">Ready to format your JSON.</p>
+ </section>
+</main>
+
+<footer>
+ DevPocket · Free & Open Source · MIT License
+</footer>
+
+<script>
+function formatJSON(){
+ try{
+  const data=JSON.parse(document.getElementById('input').value);
+  document.getElementById('output').value=
+   JSON.stringify(data,null,2);
+  document.getElementById('status').textContent=
+   '✓ Valid JSON! Successfully formatted.';
+ }catch(e){
+  document.getElementById('status').textContent=
+   '✗ Invalid JSON: '+e.message;
+ }
+}
+function minifyJSON(){
+ try{
+  const data=JSON.parse(document.getElementById('input').value);
+  document.getElementById('output').value=
+   JSON.stringify(data);
+  document.getElementById('status').textContent=
+   '✓ JSON successfully minified.';
+ }catch(e){
+  document.getElementById('status').textContent=
+   '✗ Invalid JSON: '+e.message;
+ }
+}
+function clearAll(){
+ document.getElementById('input').value='';
+ document.getElementById('output').value='';
+ document.getElementById('status').textContent='Ready.';
+}
+async function copyOutput(){
+ const output=document.getElementById('output');
+ if(!output.value){
+  document.getElementById('status').textContent='Nothing to copy.';
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(output.value);
+  document.getElementById('status').textContent='✓ Copied!';
+ }catch(e){
+  output.select();
+  document.getElementById('status').textContent=
+   'Select and copy the output manually.';
+ }
+}
+</script>
+</body>
+</html>
