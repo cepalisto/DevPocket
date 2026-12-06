@@ -1,0 +1,9 @@
+
+{
+  "name": "devpocket",
+  "version": "1.0.0",
+  "description": "A free, open-source collection of everyday developer tools",
+  "scripts": {
+    "test": "node --test"
+  }
+}
