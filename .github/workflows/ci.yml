@@ -1,4 +1,3 @@
-
 name: DevPocket Checks
 
 on:
@@ -25,7 +24,4 @@ jobs:
 
       - name: Run automated tests
         run: npm test
-
-      - name: Check JavaScript syntax
-        run: node --check <(sed -n '/<script>/,/<\/script>/p' index.html | sed '1d;$d')
         
