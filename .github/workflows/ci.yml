@@ -1,0 +1,53 @@
+
+name: DevPocket Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check JavaScript syntax and tools
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const html = fs.readFileSync('index.html', 'utf8');
+          const match = html.match(/<script>([\s\S]*?)<\/script>/i);
+
+          if (!match) {
+            throw new Error('JavaScript script not found!');
+          }
+
+          new Function(match[1]);
+
+          const required = [
+            'formatJSON',
+            'encodeBase64',
+            'decodeBase64',
+            'renderMarkdown',
+            'compareText'
+          ];
+
+          for (const name of required) {
+            if (!match[1].includes(`function ${name}(`)) {
+              throw new Error(`Missing function: ${name}`);
+            }
+          }
+
+          console.log('All DevPocket checks passed!');
+          NODE
+          
