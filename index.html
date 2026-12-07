@@ -12,23 +12,14 @@
 :root {
   --bg: #080d19;
   --card: #111c2d;
-  --card2: #17243a;
   --border: #293a53;
   --text: #edf3ff;
   --muted: #91a0b8;
   --blue: #5795ff;
-  --purple: #9b83ff;
   --green: #48d6a0;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--bg);
@@ -36,12 +27,7 @@ body {
   font-family: Arial, sans-serif;
   line-height: 1.6;
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
+a { color: inherit; text-decoration: none; }
 header {
   position: sticky;
   top: 0;
@@ -53,45 +39,21 @@ header {
   background: rgba(8,13,25,.96);
   border-bottom: 1px solid var(--border);
 }
-
 .logo {
   font-size: 22px;
   font-weight: 800;
   color: #82b1ff;
 }
-
-nav {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-}
-
-nav a {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-nav a:hover {
-  color: white;
-}
-
+nav { display: flex; gap: 18px; align-items: center; }
+nav a { color: var(--muted); font-size: 13px; }
+nav a:hover { color: white; }
 .github {
   padding: 8px 13px;
   border: 1px solid var(--border);
   border-radius: 9px;
 }
-
-main {
-  max-width: 1150px;
-  margin: auto;
-  padding: 0 22px;
-}
-
-.hero {
-  text-align: center;
-  padding: 75px 12px 55px;
-}
-
+main { max-width: 1150px; margin: auto; padding: 0 22px; }
+.hero { text-align: center; padding: 75px 12px 55px; }
 .eyebrow {
   display: inline-block;
   padding: 7px 13px;
@@ -103,28 +65,24 @@ main {
   font-weight: bold;
   letter-spacing: 1px;
 }
-
 .hero h1 {
   margin: 22px 0 14px;
   font-size: clamp(38px, 7vw, 66px);
   line-height: 1.12;
   letter-spacing: -2px;
 }
-
 .gradient {
   background: linear-gradient(100deg,#6caaff,#a18aff);
   color: transparent;
   background-clip: text;
   -webkit-background-clip: text;
 }
-
 .hero p {
   max-width: 560px;
   margin: auto;
   color: var(--muted);
   font-size: 15px;
 }
-
 .hero-button {
   display: inline-block;
   margin-top: 25px;
@@ -135,58 +93,24 @@ main {
   font-size: 13px;
   font-weight: bold;
 }
-
-.note {
-  margin-top: 15px;
-  color: #71819b;
-  font-size: 11px;
-}
-
+.note { margin-top: 15px; color: #71819b; font-size: 11px; }
 .quick-links {
   display: grid;
   grid-template-columns: repeat(4,1fr);
   gap: 12px;
   margin: 10px 0 55px;
 }
-
 .quick-link {
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 13px;
   background: var(--card);
-  transition: .2s;
 }
-
-.quick-link:hover {
-  border-color: var(--blue);
-  transform: translateY(-3px);
-}
-
-.quick-link strong {
-  display: block;
-  font-size: 13px;
-}
-
-.quick-link small {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.section-title {
-  margin-bottom: 20px;
-}
-
-.section-title h2 {
-  margin: 0;
-  font-size: 26px;
-}
-
-.section-title p {
-  margin: 4px 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
+.quick-link strong { display: block; font-size: 13px; }
+.quick-link small { color: var(--muted); font-size: 11px; }
+.section-title { margin-bottom: 20px; }
+.section-title h2 { margin: 0; font-size: 26px; }
+.section-title p { margin: 4px 0; color: var(--muted); font-size: 13px; }
 .tool {
   scroll-margin-top: 85px;
   margin: 18px 0;
@@ -195,14 +119,12 @@ main {
   border-radius: 17px;
   background: linear-gradient(145deg,var(--card),#101827);
 }
-
 .tool-heading {
   display: flex;
   gap: 13px;
   align-items: center;
   margin-bottom: 20px;
 }
-
 .tool-icon {
   display: grid;
   place-items: center;
@@ -213,25 +135,14 @@ main {
   background: #203653;
   font-size: 20px;
 }
-
-.tool-heading h2 {
-  margin: 0;
-  font-size: 19px;
-}
-
-.tool-heading p {
-  margin: 3px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-}
-
+.tool-heading h2 { margin: 0; font-size: 19px; }
+.tool-heading p { margin: 3px 0 0; color: var(--muted); font-size: 12px; }
 label {
   display: block;
   margin: 16px 0 8px;
   font-size: 12px;
   font-weight: bold;
 }
-
 textarea {
   display: block;
   width: 100%;
@@ -245,22 +156,14 @@ textarea {
   color: var(--text);
   font: 13px/1.7 monospace;
 }
-
-textarea:focus {
-  border-color: var(--blue);
-}
-
-textarea::placeholder {
-  color: #65738a;
-}
-
+textarea:focus { border-color: var(--blue); }
+textarea::placeholder { color: #65738a; }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 9px;
   margin: 13px 0;
 }
-
 button {
   padding: 10px 16px;
   border: 0;
@@ -271,34 +174,24 @@ button {
   font-weight: bold;
   cursor: pointer;
 }
-
-button:hover {
-  filter: brightness(1.15);
-}
-
+button:hover { filter: brightness(1.15); }
 button.secondary {
   border: 1px solid #34465f;
   background: #26364d;
   color: #dce8fb;
 }
-
 .status {
   min-height: 20px;
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 11px;
 }
-
 .editor-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 15px;
 }
-
-.editor-grid textarea {
-  min-height: 240px;
-}
-
+.editor-grid textarea { min-height: 240px; }
 .preview {
   min-height: 240px;
   padding: 15px;
@@ -308,43 +201,25 @@ button.secondary {
   background: #090f1d;
   font-size: 13px;
 }
-
-.preview h1,
-.preview h2,
-.preview h3 {
-  color: #8dbaff;
-}
-
-.preview a {
-  color: #82b5ff;
-}
-
+.preview h1,.preview h2,.preview h3 { color: #8dbaff; }
+.preview a { color: #82b5ff; }
 .preview pre {
   padding: 12px;
   overflow-x: auto;
   background: #18263b;
   border-radius: 8px;
 }
-
 .preview code {
   padding: 2px 5px;
   background: #25354d;
   border-radius: 4px;
 }
-
 .preview blockquote {
   padding-left: 12px;
   border-left: 3px solid var(--blue);
   color: var(--muted);
 }
-
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-  margin: 14px 0;
-}
-
+.stats { display: flex; flex-wrap: wrap; gap: 9px; margin: 14px 0; }
 .stat {
   padding: 8px 12px;
   border: 1px solid var(--border);
@@ -353,17 +228,8 @@ button.secondary {
   font-size: 11px;
   font-weight: bold;
 }
-
-.added {
-  color: #8af0bd;
-  background: #123b2c;
-}
-
-.removed {
-  color: #ffabb9;
-  background: #431e2b;
-}
-
+.added { color: #8af0bd; background: #123b2c; }
+.removed { color: #ffabb9; background: #431e2b; }
 .diff-output {
   min-height: 70px;
   padding: 12px;
@@ -373,7 +239,6 @@ button.secondary {
   background: #090f1d;
   font: 12px/1.7 monospace;
 }
-
 .diff-line {
   padding: 4px 7px;
   margin: 3px 0;
@@ -381,7 +246,6 @@ button.secondary {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-
 footer {
   margin-top: 65px;
   padding: 30px 20px;
@@ -390,87 +254,35 @@ footer {
   color: #71819b;
   font-size: 12px;
 }
-
-footer strong {
-  color: #9fc2ff;
-  font-size: 18px;
-}
-
-footer a {
-  margin: 0 8px;
-}
-
+footer strong { color: #9fc2ff; font-size: 18px; }
+footer a { margin: 0 8px; }
 @media(max-width:750px) {
-  header {
-    padding: 13px 16px;
-  }
-
-  nav {
-    gap: 10px;
-  }
-
-  nav a {
-    font-size: 11px;
-  }
-
-  main {
-    padding: 0 14px;
-  }
-
-  .hero {
-    padding: 55px 5px 40px;
-  }
-
-  .hero h1 {
-    letter-spacing: -1px;
-  }
-
+  header { padding: 13px 16px; }
+  nav { gap: 10px; }
+  nav a { font-size: 11px; }
+  main { padding: 0 14px; }
+  .hero { padding: 55px 5px 40px; }
+  .hero h1 { letter-spacing: -1px; }
   .quick-links {
     grid-template-columns: 1fr 1fr;
     gap: 9px;
     margin-bottom: 42px;
   }
-
-  .quick-link {
-    padding: 12px;
-  }
-
-  .tool {
-    padding: 17px;
-  }
-
-  .tool-heading h2 {
-    font-size: 17px;
-  }
-
-  .editor-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .editor-grid textarea,
-  .preview {
-    min-height: 200px;
-  }
-
-  .actions button {
-    flex: 1;
-  }
+  .quick-link { padding: 12px; }
+  .tool { padding: 17px; }
+  .tool-heading h2 { font-size: 17px; }
+  .editor-grid { grid-template-columns: 1fr; }
+  .editor-grid textarea,.preview { min-height: 200px; }
+  .actions button { flex: 1; }
 }
-
 @media(max-width:380px) {
-  .quick-link {
-    padding: 9px;
-  }
-
-  .tool {
-    padding: 13px;
-  }
+  .quick-link { padding: 9px; }
+  .tool { padding: 13px; }
 }
 </style>
 </head>
 
 <body>
-
 <header>
   <a class="logo" href="#">⌘ DevPocket</a>
   <nav>
@@ -481,7 +293,6 @@ footer a {
 </header>
 
 <main>
-
 <section class="hero">
   <span class="eyebrow">FREE · OPEN SOURCE · BUILT FOR DEVELOPERS</span>
   <h1>Your everyday tools.<br><span class="gradient">One powerful pocket.</span></h1>
@@ -511,19 +322,15 @@ footer a {
         <p>Beautify, validate and minify JSON data.</p>
       </div>
     </div>
-
     <label for="input">JSON Input</label>
-    <textarea id="input" placeholder='Paste JSON here...'></textarea>
-
+    <textarea id="input" placeholder="Paste JSON here..."></textarea>
     <div class="actions">
       <button onclick="formatJSON()">Format JSON</button>
       <button class="secondary" onclick="minifyJSON()">Minify</button>
       <button class="secondary" onclick="clearJSON()">Clear</button>
     </div>
-
     <label for="output">Output</label>
     <textarea id="output" readonly placeholder="Your result will appear here..."></textarea>
-
     <div class="actions">
       <button class="secondary" onclick="copyText('output','jsonStatus')">Copy Output</button>
     </div>
@@ -538,19 +345,15 @@ footer a {
         <p>Convert text to Base64 and decode it back.</p>
       </div>
     </div>
-
     <label for="base64Input">Input</label>
     <textarea id="base64Input" placeholder="Enter text or Base64..."></textarea>
-
     <div class="actions">
       <button onclick="encodeBase64()">Encode</button>
       <button class="secondary" onclick="decodeBase64()">Decode</button>
       <button class="secondary" onclick="clearBase64()">Clear</button>
     </div>
-
     <label for="base64Output">Output</label>
     <textarea id="base64Output" readonly placeholder="Your result will appear here..."></textarea>
-
     <div class="actions">
       <button class="secondary" onclick="copyText('base64Output','base64Status')">Copy Output</button>
     </div>
@@ -565,11 +368,10 @@ footer a {
         <p>Write Markdown and see your preview instantly.</p>
       </div>
     </div>
-
     <div class="editor-grid">
       <div>
         <label for="markdownInput">Markdown Input</label>
-        <textarea id="markdownInput" placeholder="# Hello DevPocket!
+        <textarea id="markdownInput" oninput="updateMarkdown()" placeholder="# Hello DevPocket!
 
 Write your Markdown here...
 
@@ -579,13 +381,11 @@ Write your Markdown here...
 - First item
 - Second item"></textarea>
       </div>
-
       <div>
         <label for="markdownPreview">Live Preview</label>
         <div class="preview" id="markdownPreview">Your preview will appear here...</div>
       </div>
     </div>
-
     <div class="actions">
       <button class="secondary" onclick="copyText('markdownInput','markdownStatus')">Copy Markdown</button>
       <button class="secondary" onclick="clearMarkdown()">Clear</button>
@@ -601,36 +401,30 @@ Write your Markdown here...
         <p>Find added, removed and unchanged lines.</p>
       </div>
     </div>
-
     <div class="editor-grid">
       <div>
         <label for="originalText">Original Text</label>
         <textarea id="originalText" placeholder="Paste original text..."></textarea>
       </div>
-
       <div>
         <label for="modifiedText">Modified Text</label>
         <textarea id="modifiedText" placeholder="Paste modified text..."></textarea>
       </div>
     </div>
-
     <div class="actions">
       <button onclick="compareText()">Compare Texts</button>
       <button class="secondary" onclick="clearDiff()">Clear</button>
     </div>
-
     <label>Comparison Results</label>
     <div class="stats" id="diffStats">
       <div class="stat added">+ 0 Added</div>
       <div class="stat removed">- 0 Removed</div>
       <div class="stat">= 0 Unchanged</div>
     </div>
-
     <div class="diff-output" id="diffOutput">Your comparison will appear here.</div>
     <p class="status" id="diffStatus" role="status">Ready to compare.</p>
   </section>
 </section>
-
 </main>
 
 <footer id="about">
@@ -645,11 +439,7 @@ Write your Markdown here...
 </footer>
 
 <script>
-
-// ==============================
 // JSON FORMATTER
-// ==============================
-
 function formatJSON() {
   try {
     const data = JSON.parse(document.getElementById('input').value);
@@ -676,10 +466,7 @@ function clearJSON() {
   document.getElementById('jsonStatus').textContent = 'Ready.';
 }
 
-// ==============================
 // BASE64 ENCODER AND DECODER
-// ==============================
-
 function encodeBase64() {
   try {
     const text = document.getElementById('base64Input').value;
@@ -707,7 +494,6 @@ function decodeBase64() {
 
     document.getElementById('base64Output').value =
       new TextDecoder('utf-8', { fatal: true }).decode(bytes);
-
     document.getElementById('base64Status').textContent = '✓ Successfully decoded!';
   } catch (error) {
     document.getElementById('base64Status').textContent = '✗ Invalid Base64 input.';
@@ -720,10 +506,7 @@ function clearBase64() {
   document.getElementById('base64Status').textContent = 'Ready.';
 }
 
-// ==============================
 // COPY TO CLIPBOARD
-// ==============================
-
 function copyText(id, statusId) {
   const field = document.getElementById(id);
   const status = document.getElementById(statusId);
@@ -748,10 +531,7 @@ function copyText(id, statusId) {
   }
 }
 
-// ==============================
 // MARKDOWN EDITOR
-// ==============================
-
 function escapeHTML(text) {
   return text.replace(/[&<>"']/g, function(character) {
     const entities = {
@@ -761,14 +541,12 @@ function escapeHTML(text) {
       '"': '&quot;',
       "'": '&#39;'
     };
-
     return entities[character];
   });
 }
 
 function inlineMarkdown(text) {
   let result = escapeHTML(text);
-
   result = result.replace(/`([^`]+)`/g, '<code>$1</code>');
   result = result.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   result = result.replace(/\*(.+?)\*/g, '<em>$1</em>');
@@ -809,7 +587,6 @@ function renderMarkdown(source) {
       } else {
         inCode = true;
       }
-
       continue;
     }
 
@@ -819,7 +596,6 @@ function renderMarkdown(source) {
     }
 
     const heading = line.match(/^(#{1,6})\s+(.+)$/);
-
     if (heading) {
       closeList();
       const level = heading[1].length;
@@ -848,7 +624,7 @@ function renderMarkdown(source) {
       continue;
     }
 
-    if (/^\s*&gt;\s?/.test(escapeHTML(line))) {
+    if (/^\s*>\s?/.test(line)) {
       html += '<blockquote>' +
         inlineMarkdown(line.replace(/^\s*>\s?/, '')) +
         '</blockquote>';
@@ -870,6 +646,7 @@ function renderMarkdown(source) {
 function updateMarkdown() {
   const source = document.getElementById('markdownInput').value;
   document.getElementById('markdownPreview').innerHTML = renderMarkdown(source);
+  document.getElementById('markdownStatus').textContent = 'Preview updated.';
 }
 
 function clearMarkdown() {
@@ -878,10 +655,7 @@ function clearMarkdown() {
   document.getElementById('markdownStatus').textContent = 'Start typing to see your preview.';
 }
 
-// ==============================
 // TEXT DIFF CHECKER
-// ==============================
-
 function compareText() {
   const original = document.getElementById('originalText').value.split('\n');
   const modified = document.getElementById('modifiedText').value.split('\n');
@@ -912,3 +686,29 @@ function compareText() {
   let removed = 0;
   let unchanged = 0;
   const output = [];
+
+  while (i < original.length || j < modified.length) {
+    if (
+      i < original.length &&
+      j < modified.length &&
+      original[i] === modified[j]
+    ) {
+      output.push('<div class="diff-line">= ' + escapeHTML(original[i]) + '</div>');
+      unchanged++;
+      i++;
+      j++;
+    } else if (
+      j < modified.length &&
+      (i >= original.length || dp[i][j + 1] >= dp[i + 1][j])
+    ) {
+      output.push('<div class="diff-line added">+ ' + escapeHTML(modified[j]) + '</div>');
+      added++;
+      j++;
+    } else {
+      output.push('<div class="diff-line removed">- ' + escapeHTML(original[i]) + '</div>');
+      removed++;
+      i++;
+    }
+  }
+
+  document.getE
