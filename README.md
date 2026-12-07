@@ -1,14 +1,18 @@
 DevPocket 🛠️
 
-A collection of useful developer tools in one simple, browser-based workspace.
+Your everyday developer tools. One simple, powerful workspace.
 
-DevPocket is a lightweight project designed to make everyday development tasks easier. It brings several handy tools together in one place, without requiring installation.
+DevPocket is a free, open-source collection of browser-based developer utilities designed to make everyday development tasks easier.
 
-🌐 Live Demo: https://cepalisto.github.io/DevPocket/
+🌐 Live Website: https://cepalisto.github.io/DevPocket/
+
+⭐ If you find DevPocket useful, consider giving this repository a star!
 
 ✨ Features
 
-1. JSON Formatter
+DevPocket currently includes four useful tools:
+
+1. JSON Formatter & Validator
 
 - Format and beautify JSON.
 - Validate JSON syntax.
@@ -19,70 +23,113 @@ DevPocket is a lightweight project designed to make everyday development tasks e
 
 - Encode text into Base64.
 - Decode Base64 into readable text.
-- Supports UTF-8 text.
+- Support UTF-8 text.
 
-3. Markdown Editor
+3. Markdown Editor & Preview
 
-- Write Markdown and preview it live.
+- Write Markdown with a live preview.
 - Supports headings, bold, italic, links, lists, blockquotes, and code blocks.
+- Preview your content as you write.
 
 4. Text Diff Checker
 
-- Compare two text versions.
-- Highlight added and removed lines.
-- Show unchanged lines.
-- Display change counts.
+- Compare two versions of text.
+- Identify added lines.
+- Identify removed lines.
+- Highlight unchanged lines.
+- Display change statistics.
 
 🚀 Getting Started
 
-You can use DevPocket directly in your browser:
+You can use DevPocket directly in your browser.
 
 1. Visit the "DevPocket website" (https://cepalisto.github.io/DevPocket/).
-2. Choose the tool you need.
+2. Select the tool you want to use.
 3. Enter your text.
-4. Use the available actions to process or compare your content.
+4. Use the available actions.
 
-No installation is required.
+No installation or account is required to use the website.
 
-💻 Technology
+💻 Built With
 
-DevPocket is built using:
+DevPocket uses:
 
 - HTML
 - CSS
 - JavaScript
+- Node.js for automated tests
 
-The project currently runs as a standalone web page and does not require a build process.
+The website is a standalone web page and does not require a build process.
+
+🧪 Running Tests
+
+DevPocket includes automated tests using Node.js's built-in test runner.
+
+To run the tests locally:
+
+npm test
+
+GitHub Actions also runs the test suite automatically.
+
+📱 Design Goals
+
+DevPocket aims to provide:
+
+- A clean and simple interface.
+- Mobile-friendly usability.
+- Fast access to everyday developer utilities.
+- Useful tools without unnecessary complexity.
+- A welcoming environment for open-source contributors.
 
 🤝 Contributing
 
-Contributions, suggestions, and bug reports are welcome!
+Contributions are welcome!
 
-If you want to contribute:
+You can help DevPocket by:
+
+- Reporting bugs.
+- Suggesting new features.
+- Improving existing tools.
+- Improving documentation.
+- Contributing code.
+
+How to Contribute
 
 1. Fork this repository.
-2. Create a new branch.
-3. Make your changes.
-4. Submit a Pull Request.
+2. Clone your fork.
+3. Create a new branch.
+4. Make your changes.
+5. Run the tests using "npm test".
+6. Commit and push your changes.
+7. Open a Pull Request.
 
-Please explain what your changes do so they can be reviewed.
+Please describe your changes clearly so they can be reviewed.
 
-🗺️ Project Goals
+For significant changes, consider opening an issue first to discuss your idea.
 
-DevPocket aims to grow into a useful collection of simple, reliable tools for developers.
+🗺️ Roadmap
 
-Future improvements may include:
+Some ideas for future development:
 
-- More developer utilities.
-- Better mobile usability.
-- Improved accessibility.
-- Automated tests.
-- Community contributions.
+- Add more developer utilities.
+- Improve accessibility.
+- Enhance the mobile experience.
+- Expand automated test coverage.
+- Improve documentation.
+- Welcome more community contributions.
+
+Suggestions and ideas are always welcome!
 
 📄 License
 
-A license has not yet been added. Please check the repository for licensing information before reusing or distributing this project's code.
+DevPocket is released under the MIT License.
+
+You are free to use, modify, and distribute this project according to the terms of the license.
+
+See the "LICENSE" (LICENSE) file for details.
 
 ---
 
 Built with ❤️ for developers.
+
+DevPocket — Simple tools. Better workflows.
