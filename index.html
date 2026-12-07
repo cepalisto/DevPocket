@@ -711,4 +711,18 @@ function compareText() {
     }
   }
 
-  document.getE
+  
+document.getElementById('diffOutput').innerHTML = output.join('');
+
+document.getElementById('diffStats').innerHTML =
+  '<div class="stat added">+ ' + added + ' Added</div>' +
+  '<div class="stat removed">- ' + removed + ' Removed</div>' +
+  '<div class="stat">= ' + unchanged + ' Unchanged</div>';
+
+document.getElementById('diffStatus').textContent =
+  'Comparison complete.';
+}
+
+</script>
+</body>
+</html>
